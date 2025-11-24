@@ -1,0 +1,760 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1200</width>
+    <height>700</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Gestion des Transactions</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">/* Modern Background with Gradient Effect */
+QMainWindow {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #f5f7fa, stop:1 #e8ecf1);
+}
+
+QWidget {
+    background: transparent;
+    color: #2c3e50;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* Modern Input Fields with Shadows */
+QLineEdit, QDateEdit, QComboBox {
+    background-color: #bfe5ef;
+    border: 2px solid #e1e8ed;
+    border-radius: 10px;
+    padding: 10px 15px;
+    color: #2c3e50;
+    font-size: 13px;
+    selection-background-color: #87ceeb;
+    selection-color: #2c3e50;
+}
+
+QLineEdit:focus, QDateEdit:focus, QComboBox:focus {
+    border: 2px solid #5dade2;
+    background-color: #bfe5ef;
+    outline: none;
+}
+
+QLineEdit:hover, QDateEdit:hover, QComboBox:hover {
+    border: 2px solid #b8d4f0;
+}
+
+/* Modern Search Bar */
+QLineEdit#lineEditRecherche {
+    background-color: #ffffff;
+    border: 2px solid #e1e8ed;
+    border-radius: 25px;
+    padding: 12px 20px;
+    font-size: 14px;
+}
+
+QLineEdit#lineEditRecherche:focus {
+    border: 2px solid #5dade2;
+    background-color: #f8f9fa;
+}
+
+/* Modern Buttons with Shadows and Hover Effects */
+QPushButton {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #6c757d, stop:1 #5a6268);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-weight: 600;
+    font-size: 13px;
+    min-height: 20px;
+}
+
+QPushButton:hover {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #5a6268, stop:1 #495057);
+}
+
+QPushButton:pressed {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #495057, stop:1 #3d4146);
+}
+
+/* Accent Buttons - Sky Blue */
+QPushButton#btnAjouter {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #5dade2, stop:1 #3498db);
+    color: #ffffff;
+    font-weight: 700;
+}
+
+QPushButton#btnAjouter:hover {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #3498db, stop:1 #2980b9);
+}
+
+QPushButton#btnStats {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #85c1e9, stop:1 #5dade2);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+QPushButton#btnStats:hover {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #5dade2, stop:1 #3498db);
+}
+
+QPushButton#btnPDF {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #85c1e9, stop:1 #5dade2);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+QPushButton#btnPDF:hover {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #5dade2, stop:1 #3498db);
+}
+
+QPushButton#btnHistorique {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #9b59b6, stop:1 #8e44ad);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+QPushButton#btnHistorique:hover {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #8e44ad, stop:1 #7d3c98);
+}
+
+QPushButton#btnModifier {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #95a5a6, stop:1 #7f8c8d);
+    color: #ffffff;
+}
+
+QPushButton#btnModifier:hover {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #7f8c8d, stop:1 #6c7a7b);
+}
+
+QPushButton#btnSupprimer {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #e74c3c, stop:1 #c0392b);
+    color: #ffffff;
+}
+
+QPushButton#btnSupprimer:hover {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #c0392b, stop:1 #a93226);
+}
+
+/* Modern Table View */
+QTableView {
+    background-color: #ffffff;
+    border: 2px solid #e1e8ed;
+    border-radius: 12px;
+    gridline-color: #e8ecf1;
+    selection-background-color: #d6eaf8;
+    selection-color: #2c3e50;
+    alternate-background-color: #f8f9fa;
+    font-size: 13px;
+}
+
+QTableView::item {
+    padding: 8px;
+    border: none;
+}
+
+QTableView::item:selected {
+    background-color: #5dade2;
+    color: #ffffff;
+}
+
+QTableView::item:hover {
+    background-color: #ebf5fb;
+}
+
+/* Modern Header */
+QHeaderView::section {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #5a6c7d, stop:1 #4a5a6a);
+    color: #ffffff;
+    padding: 12px;
+    border: none;
+    font-weight: 700;
+    font-size: 13px;
+    border-radius: 0px;
+}
+
+QHeaderView::section:first {
+    border-top-left-radius: 10px;
+}
+
+QHeaderView::section:last {
+    border-top-right-radius: 10px;
+}
+
+/* Modern Labels */
+QLabel {
+    color: #34495e;
+    font-weight: 600;
+    font-size: 13px;
+    padding: 2px;
+}
+
+/* Modern Group Box */
+QGroupBox {
+    border: 2px solid #d5d8dc;
+    border-radius: 15px;
+    margin-top: 15px;
+    padding-top: 20px;
+    font-weight: 700;
+    font-size: 14px;
+    color: #2c3e50;
+    background-color: #bfe5ef;
+}
+
+QGroupBox::title {
+    subcontrol-origin: margin;
+    left: 15px;
+    padding: 5px 10px;
+    background-color: #bfe5ef;
+    color: #5dade2;
+    border-radius: 5px;
+}
+
+/* Modern ComboBox Dropdown */
+QComboBox::drop-down {
+    border: none;
+    width: 30px;
+    border-top-right-radius: 8px;
+    border-bottom-right-radius: 8px;
+    background-color: #bfe5ef;
+}
+
+QComboBox::down-arrow {
+    image: none;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 6px solid #5a6c7d;
+    width: 0px;
+    height: 0px;
+}
+
+QComboBox QAbstractItemView {
+    background-color: #bfe5ef;
+    border: 2px solid #e1e8ed;
+    border-radius: 8px;
+    selection-background-color: #5dade2;
+    selection-color: #ffffff;
+    padding: 5px;
+}
+
+QComboBox QAbstractItemView::item {
+    padding: 8px;
+    border-radius: 5px;
+}
+
+QComboBox QAbstractItemView::item:hover {
+    background-color: #ebf5fb;
+}
+
+/* Modern Date Edit */
+QDateEdit::drop-down {
+    border: none;
+    width: 25px;
+    background-color: #bfe5ef;
+    border-top-right-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+
+QDateEdit::down-arrow {
+    image: none;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 5px solid #5a6c7d;
+}
+
+/* Scrollbar Styling */
+QScrollBar:vertical {
+    border: none;
+    background-color: #f8f9fa;
+    width: 12px;
+    border-radius: 6px;
+    margin: 0px;
+}
+
+QScrollBar::handle:vertical {
+    background-color: #bdc3c7;
+    border-radius: 6px;
+    min-height: 30px;
+    margin: 2px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background-color: #95a5a6;
+}
+
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+    height: 0px;
+}
+
+QScrollBar:horizontal {
+    border: none;
+    background-color: #f8f9fa;
+    height: 12px;
+    border-radius: 6px;
+    margin: 0px;
+}
+
+QScrollBar::handle:horizontal {
+    background-color: #bdc3c7;
+    border-radius: 6px;
+    min-width: 30px;
+    margin: 2px;
+}
+
+QScrollBar::handle:horizontal:hover {
+    background-color: #95a5a6;
+}
+
+QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {
+    width: 0px;
+}
+
+/* Menu Bar */
+QMenuBar {
+    background-color: #ffffff;
+    border-bottom: 2px solid #e1e8ed;
+    color: #2c3e50;
+    padding: 5px;
+}
+
+QMenuBar::item {
+    padding: 8px 15px;
+    border-radius: 5px;
+}
+
+QMenuBar::item:selected {
+    background-color: #ebf5fb;
+    color: #5dade2;
+}
+
+/* Status Bar */
+QStatusBar {
+    background-color: #ffffff;
+    border-top: 2px solid #e1e8ed;
+    color: #7f8c8d;
+}</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <property name="spacing">
+     <number>15</number>
+    </property>
+    <property name="leftMargin">
+     <number>15</number>
+    </property>
+    <property name="topMargin">
+     <number>15</number>
+    </property>
+    <property name="rightMargin">
+     <number>15</number>
+    </property>
+    <property name="bottomMargin">
+     <number>15</number>
+    </property>
+    <item>
+     <layout class="QHBoxLayout" name="horizontalLayoutTop">
+      <property name="spacing">
+       <number>10</number>
+      </property>
+      <item>
+       <widget class="QLineEdit" name="lineEditRecherche">
+        <property name="minimumSize">
+         <size>
+          <width>250</width>
+          <height>0</height>
+         </size>
+        </property>
+        <property name="placeholderText">
+         <string>🔍 Rechercher...</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QComboBox" name="comboBoxFiltres">
+        <property name="minimumSize">
+         <size>
+          <width>150</width>
+          <height>0</height>
+         </size>
+        </property>
+        <item>
+         <property name="text">
+          <string>📊 Tous</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>⏳ En attente</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>✅ Clôturé</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>⚠️ En retard</string>
+         </property>
+        </item>
+       </widget>
+      </item>
+      <item>
+       <spacer name="horizontalSpacer">
+        <property name="orientation">
+         <enum>Qt::Horizontal</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>40</width>
+          <height>20</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+      <item>
+       <widget class="QPushButton" name="btnTri">
+        <property name="text">
+         <string>🔀 Tri</string>
+        </property>
+        <property name="minimumSize">
+         <size>
+          <width>80</width>
+          <height>0</height>
+         </size>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="btnStats">
+        <property name="text">
+         <string>📈 Stats</string>
+        </property>
+        <property name="objectName">
+         <string>btnStats</string>
+        </property>
+        <property name="minimumSize">
+         <size>
+          <width>90</width>
+          <height>0</height>
+         </size>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="btnPDF">
+        <property name="text">
+         <string>📄 PDF</string>
+        </property>
+        <property name="objectName">
+         <string>btnPDF</string>
+        </property>
+        <property name="minimumSize">
+         <size>
+          <width>80</width>
+          <height>0</height>
+         </size>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="btnHistorique">
+        <property name="text">
+         <string>📜 Historique</string>
+        </property>
+        <property name="objectName">
+         <string>btnHistorique</string>
+        </property>
+        <property name="minimumSize">
+         <size>
+          <width>100</width>
+          <height>0</height>
+         </size>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="horizontalLayoutMain">
+      <property name="spacing">
+       <number>20</number>
+      </property>
+      <item>
+       <widget class="QGroupBox" name="groupBoxFormulaire">
+        <property name="minimumSize">
+         <size>
+          <width>380</width>
+          <height>0</height>
+         </size>
+        </property>
+        <property name="maximumSize">
+         <size>
+          <width>420</width>
+          <height>16777215</height>
+         </size>
+        </property>
+        <property name="title">
+         <string>📝 Formulaire de Transaction</string>
+        </property>
+        <layout class="QVBoxLayout" name="verticalLayoutFormulaire">
+         <property name="spacing">
+          <number>15</number>
+         </property>
+         <property name="leftMargin">
+          <number>15</number>
+         </property>
+         <property name="topMargin">
+          <number>25</number>
+         </property>
+         <property name="rightMargin">
+          <number>15</number>
+         </property>
+         <property name="bottomMargin">
+          <number>15</number>
+         </property>
+         <item>
+          <layout class="QFormLayout" name="formLayout">
+           <property name="labelAlignment">
+            <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+           </property>
+           <property name="formAlignment">
+            <set>Qt::AlignHCenter|Qt::AlignTop</set>
+           </property>
+           <property name="horizontalSpacing">
+            <number>15</number>
+           </property>
+           <property name="verticalSpacing">
+            <number>12</number>
+           </property>
+           <item row="0" column="0">
+            <widget class="QLabel" name="labelRevenu">
+             <property name="text">
+              <string>💰 Revenu:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="1">
+            <widget class="QLineEdit" name="lineEditRevenu"/>
+           </item>
+           <item row="1" column="0">
+            <widget class="QLabel" name="labelDepenses">
+             <property name="text">
+              <string>💸 Dépenses:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="1">
+            <widget class="QLineEdit" name="lineEditDepenses"/>
+           </item>
+           <item row="2" column="0">
+            <widget class="QLabel" name="labelBenefices">
+             <property name="text">
+              <string>💵 Bénéfices:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="1">
+            <widget class="QLineEdit" name="lineEditBenefices"/>
+           </item>
+           <item row="3" column="0">
+            <widget class="QLabel" name="labelTva">
+             <property name="text">
+              <string>🧾 TVA:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="3" column="1">
+            <widget class="QLineEdit" name="lineEditTva"/>
+           </item>
+           <item row="4" column="0">
+            <widget class="QLabel" name="labelDelai">
+             <property name="text">
+              <string>⏱️ Délai:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="4" column="1">
+            <widget class="QLineEdit" name="lineEditDelai"/>
+           </item>
+           <item row="5" column="0">
+            <widget class="QLabel" name="labelDate">
+             <property name="text">
+              <string>📅 Date:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="5" column="1">
+            <widget class="QDateEdit" name="dateEdit">
+             <property name="calendarPopup">
+              <bool>true</bool>
+             </property>
+             <property name="date">
+              <date>
+               <year>2024</year>
+               <month>1</month>
+               <day>1</day>
+              </date>
+             </property>
+            </widget>
+           </item>
+           <item row="6" column="0">
+            <widget class="QLabel" name="labelModePaiement">
+             <property name="text">
+              <string>💳 Mode de paiement:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="6" column="1">
+            <widget class="QComboBox" name="comboBoxModePaiement">
+             <item>
+              <property name="text">
+               <string>💳 Carte bancaire</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>📝 Chèque</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>💵 Espèce</string>
+              </property>
+             </item>
+            </widget>
+           </item>
+           <item row="7" column="0">
+            <widget class="QLabel" name="labelStatut">
+             <property name="text">
+              <string>📊 Statut:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="7" column="1">
+            <widget class="QComboBox" name="comboBoxStatut">
+             <item>
+              <property name="text">
+               <string>⏳ En attente</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>✅ Clôturé</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>⚠️ En retard</string>
+              </property>
+             </item>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <spacer name="verticalSpacer">
+           <property name="orientation">
+            <enum>Qt::Vertical</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>20</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <layout class="QHBoxLayout" name="horizontalLayoutBoutons">
+           <property name="spacing">
+            <number>10</number>
+           </property>
+           <item>
+            <widget class="QPushButton" name="btnAjouter">
+             <property name="text">
+              <string>➕ Ajouter</string>
+             </property>
+             <property name="objectName">
+              <string>btnAjouter</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btnModifier">
+             <property name="text">
+              <string>✏️ Modifier</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btnSupprimer">
+             <property name="text">
+              <string>🗑️ Supprimer</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QTableView" name="tableView">
+        <property name="selectionBehavior">
+         <enum>QAbstractItemView::SelectRows</enum>
+        </property>
+        <property name="selectionMode">
+         <enum>QAbstractItemView::SingleSelection</enum>
+        </property>
+        <property name="showGrid">
+         <bool>true</bool>
+        </property>
+        <property name="sortingEnabled">
+         <bool>true</bool>
+        </property>
+        <property name="alternatingRowColors">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>1200</width>
+     <height>22</height>
+    </rect>
+  </property>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
